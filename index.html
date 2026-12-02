@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <title>Lehner Maschinenbau Betriebsanleitungs Assistent</title>
-
+  <title>LEHNER Maschinenbau GmbH – Betriebsanleitungsassistent</title>
   <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.23.0/dist/livekit-client.umd.min.js"></script>
 
   <style>
@@ -18,7 +17,11 @@
       color: #222;
     }
 
-    h1 { text-align: center; }
+    h1 {
+      text-align: center;
+      font-size: clamp(20px, 4.5vw, 32px);
+      line-height: 1.25;
+    }
 
     button, textarea { font: inherit; }
 
@@ -335,11 +338,11 @@
     }
 
     .voice-state::before {
-      content: "Off";
+      content: "Aus";
     }
 
     #voiceToggle:checked ~ .voice-state::before {
-      content: "On";
+      content: "Ein";
     }
 
     .voice-track {
@@ -482,8 +485,10 @@
 </head>
 
 <body>
-  <h1>Lehner Maschinenbau Betriebsanleitungs Assistent</h1>
-
+  <h1>
+    LEHNER Maschinenbau GmbH<br>
+    Betriebsanleitungsassistent
+  </h1>
   <section class="chat-notice"
            lang="de"
            aria-label="Hinweise zum KI-Assistenten">
@@ -525,13 +530,12 @@
   </section>
 
   <div class="controls">
-    <span>Lehner Maschinenbau Betriebsanleitungs Assistent</span>
 
     <label class="voice-setting">
       <input id="voiceToggle"
              type="checkbox"
              role="switch"
-             aria-label="Spoken replies">
+             aria-label="Sprachausgabe">
 
       <span class="voice-label">
         <svg class="chat-control-icon voice-off"
@@ -553,7 +557,7 @@
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
         </svg>
 
-        <span>Spoken replies</span>
+        <span>Sprachausgabe</span>
       </span>
 
       <span class="voice-state" aria-hidden="true"></span>
@@ -562,7 +566,7 @@
   </div>
 
   <div class="status-row">
-    <p id="status">Connecting...</p>
+    <p id="status">Verbindung wird hergestellt...</p>
 
     <button id="retryButton" type="button" hidden>
       <svg class="chat-control-icon"
@@ -573,48 +577,48 @@
         <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
         <path d="M21 3v5h-5"/>
       </svg>
-      Reconnect
+      Erneut verbinden
     </button>
   </div>
 
 
   <details id="productSelector" class="product-selector" open>
-    <summary id="productSelectorSummary">Select a product</summary>
+    <summary id="productSelectorSummary">Produkt auswählen</summary>
 
-    <label for="areaSelect">Area</label>
+    <label for="areaSelect">Bereich</label>
     <select id="areaSelect" disabled>
-      <option value="">Choose area...</option>
+      <option value="">Bereich auswählen...</option>
     </select>
 
-    <label for="machineSelect">Machine</label>
+    <label for="machineSelect">Maschine</label>
     <select id="machineSelect" disabled>
-      <option value="">Choose machine...</option>
+      <option value="">Maschine auswählen...</option>
     </select>
 
-    <label for="variantSelect">Variant</label>
+    <label for="variantSelect">Variante</label>
     <select id="variantSelect" disabled>
-      <option value="">Choose variant...</option>
+      <option value="">Variante auswählen...</option>
     </select>
 
-    <p id="productStatus">No product selected</p>
+    <p id="productStatus">Kein Produkt ausgewählt</p>
   </details>
 
 
   <div id="messages"
        role="log"
-       aria-label="Conversation"
+       aria-label="Gespräch"
        aria-live="polite"></div>
 
   <div id="conversationFeedback"
        role="group"
-       aria-label="Rate this conversation"
+       aria-label="Dieses Gespräch bewerten"
        hidden>
-    <span>Was this conversation helpful?</span>
+    <span>War dieses Gespräch hilfreich?</span>
 
     <div class="feedback-buttons">
       <button id="thumbsUp"
               type="button"
-              aria-label="Helpful conversation"
+              aria-label="Hilfreiches Gespräch"
               aria-pressed="false"
               disabled>
         <svg class="chat-control-icon"
@@ -629,7 +633,7 @@
 
       <button id="thumbsDown"
               type="button"
-              aria-label="Unhelpful conversation"
+              aria-label="Nicht hilfreiches Gespräch"
               aria-pressed="false"
               disabled>
         <svg class="chat-control-icon"
@@ -650,27 +654,27 @@
     <textarea
       id="textInput"
       rows="2"
-      placeholder="Type a message..."
+      placeholder="Ihre Frage eingeben..."
       disabled
     ></textarea>
 
     <button id="sendButton" type="submit" disabled>
-      Send
+      Senden
     </button>
   </form>
 
   <button id="talkButton" disabled>
-    Hold to talk
+    Zum Sprechen gedrückt halten
   </button>
 
   <p class="hint">
-    Hold <kbd>Space</kbd> or the button to speak
+    Halten Sie zum Sprechen die <kbd>Leertaste</kbd> oder die Schaltfläche gedrückt.
   </p>
 
   <div id="audio"></div>
 
   <details id="productDocuments" hidden>
-    <summary>Manuals and documents</summary>
+    <summary>Betriebsanleitungen und Dokumente</summary>
 
     <p id="productDocumentsStatus" role="status"></p>
 
@@ -808,8 +812,8 @@
 
         if (isCurrent()) {
           feedbackStatus.textContent =
-            "Feedback is temporarily unavailable. " +
-            "Send another message to retry.";
+            "Bewertungen sind vorübergehend nicht verfügbar. " +
+            "Senden Sie eine weitere Nachricht, um es erneut zu versuchen.";
         }
       } finally {
         if (feedbackWatchRoom === activeRoom) {
@@ -835,7 +839,7 @@
 
       const nextRating = feedbackValue === rating ? null : rating;
       feedbackBusy = true;
-      feedbackStatus.textContent = "Saving feedback...";
+      feedbackStatus.textContent = "Bewertung wird gespeichert...";
       updateAvailability();
 
       try {
@@ -850,14 +854,14 @@
 
         feedbackValue = result.feedback;
         feedbackStatus.textContent = result.feedback === null
-          ? "Feedback cleared for this conversation."
-          : "Feedback saved for this conversation.";
+          ? "Bewertung für dieses Gespräch zurückgesetzt."
+          : "Bewertung für dieses Gespräch gespeichert.";
 
       } catch (error) {
         if (isCurrent()) {
           feedbackStatus.textContent =
-            "Feedback could not be confirmed. " +
-            "Please click again to retry.";
+            "Die Bewertung konnte nicht bestätigt werden. " +
+            "Bitte klicken Sie erneut, um es noch einmal zu versuchen.";
         }
 
       } finally {
@@ -938,7 +942,7 @@
         populateSelect(
           areaSelect,
           Object.keys(manualTree),
-          "Choose area..."
+          "Bereich auswählen..."
         );
 
         updateAvailability();
@@ -946,7 +950,7 @@
       } catch (error) {
         console.error(error);
         productStatus.textContent =
-          "Product list unavailable: " + error.message;
+          "Die Produktliste konnte nicht geladen werden. Bitte laden Sie die Seite neu.";
       }
     }
 
@@ -968,7 +972,7 @@
       const request = documentRequest;
 
       productDocuments.hidden = false;
-      productDocumentsStatus.textContent = "Loading documents...";
+      productDocumentsStatus.textContent = "Dokumente werden geladen...";
 
       try {
         const parameters = new URLSearchParams({
@@ -1015,8 +1019,8 @@
         }
 
         productDocumentsStatus.textContent = files.length
-          ? `${selection.machine} / ${selection.variant} — opens in a new tab.`
-          : "No PDF or TXT documents available for this product.";
+          ? `${selection.machine} / ${selection.variant} — öffnet sich in einem neuen Tab.`
+          : "Für dieses Produkt sind keine PDF- oder TXT-Dokumente verfügbar.";
 
       } catch (error) {
         if (request !== documentRequest) return;
@@ -1025,7 +1029,7 @@
 
         productDocumentsList.replaceChildren();
         productDocumentsStatus.textContent =
-          "Documents could not be loaded. Please select the product again.";
+          "Die Dokumente konnten nicht geladen werden. Bitte wählen Sie das Produkt erneut aus.";
       }
     }
     // Every complete selection starts a separate room and conversation.
@@ -1083,22 +1087,22 @@
           if (revision !== selectionRevision) return;
 
           if (!selection) {
-            productStatus.textContent = "No product selected";
+            productStatus.textContent = "Kein Produkt ausgewählt";
             status.textContent =
-              "Choose an area, machine, and variant";
+              "Bitte wählen Sie einen Bereich, eine Maschine und eine Variante.";
             return;
           }
 
-          productStatus.textContent = "Loading product...";
+          productStatus.textContent = "Produkt wird geladen...";
           await connect(selection, revision);
         })
         .catch(error => {
           if (revision !== selectionRevision) return;
 
-          console.error("Product selection failed:", error);
+          console.error("Produktauswahl fehlgeschlagen:", error);
           productError = error.message;
           productStatus.textContent =
-            "Could not load product: " + error.message;
+            "Das Produkt konnte nicht geladen werden. Bitte versuchen Sie es erneut.";
           retryButton.hidden = false;
         })
         .finally(() => {
@@ -1115,13 +1119,13 @@
       populateSelect(
         machineSelect,
         Object.keys(machines),
-        "Choose machine..."
+        "Maschine auswählen..."
       );
 
       populateSelect(
         variantSelect,
         [],
-        "Choose variant..."
+        "Variante auswählen..."
       );
 
       queueProductSelection();
@@ -1137,7 +1141,7 @@
       populateSelect(
         variantSelect,
         variants,
-        "Choose variant..."
+        "Variante auswählen..."
       );
 
       queueProductSelection();
@@ -1205,18 +1209,18 @@
       if (recording) return;
 
       if (productPending > 0) {
-        status.textContent = "Updating product...";
+        status.textContent = "Produkt wird geladen...";
       } else if (productError) {
-        status.textContent = "Product selection failed";
+        status.textContent = "Produktauswahl fehlgeschlagen";
       } else if (connectionNotice) {
         status.textContent = connectionNotice;
       } else if (room && !agentReady) {
-        status.textContent = "Waiting for agent...";
+        status.textContent = "Assistent wird gestartet...";
       } else if (canChat) {
-        status.textContent = "Connected — ready";
+        status.textContent = "Verbunden — bereit";
       } else {
         status.textContent =
-          "Choose an area, machine, and variant";
+          "Bitte wählen Sie einen Bereich, eine Maschine und eine Variante.";
       }
     }
 
@@ -1227,7 +1231,7 @@
 
       const label = document.createElement("small");
       label.textContent =
-        role === "user" ? "You" : "Assistant";
+        role === "user" ? "Sie" : "Assistent";
 
       const content = document.createElement("div");
       content.className = "message-text";
@@ -1296,7 +1300,7 @@
           filename: source.filename,
         });
         const link = document.createElement("a");
-        link.textContent = source.filename + " — PDF page " + page;
+        link.textContent = source.filename + " — PDF-Seite " + page;
         link.href = BACKEND_URL + "/product-document?" +
           parameters.toString() + "#page=" + page;
         link.target = "_blank";
@@ -1316,7 +1320,7 @@
 
       image.className = "product-greeting-image";
       image.alt =
-        `${selection.machine}, variant ${selection.variant}`;
+        `${selection.machine}, Variante ${selection.variant}`;
 
       image.decoding = "async";
 
@@ -1363,7 +1367,7 @@
     function queueAction(action) {
       turnQueue = turnQueue.then(action).catch(async (error) => {
         console.error(error);
-        status.textContent = "Error: " + error.message;
+        status.textContent = "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.";
         recording = false;
 
         if (room) {
@@ -1392,7 +1396,7 @@
       talkButton.classList.remove("active");
       audioContainer.replaceChildren();
 
-      connectionNotice ||= "Connection closed. Reconnect to continue.";
+      connectionNotice ||= "Verbindung beendet. Verbinden Sie sich erneut, um fortzufahren.";
       updateAvailability();
     }
 
@@ -1412,7 +1416,7 @@
       retryButton.hidden = true;
       connectionNotice = "";
       productError = "";
-      status.textContent = "Connecting...";
+      status.textContent = "Verbindung wird hergestellt...";
 
       const newRoom = new LivekitClient.Room({
         disconnectOnPageLeave: true
@@ -1489,7 +1493,7 @@
               acceptsStream() &&
               !recording
             ) {
-              status.textContent = "Connected — ready";
+              status.textContent = "Verbunden — bereit";
             }
 
           } catch (error) {
@@ -1671,12 +1675,12 @@
         });
 
         productStatus.textContent = selection
-          ? `Active product: ${selection.area} / ${selection.machine} / ${selection.variant}`
-          : "No product selected";
+          ? `Aktives Produkt: ${selection.area} / ${selection.machine} / ${selection.variant}`
+          : "Kein Produkt ausgewählt";
 
         productSelectorSummary.textContent = selection
-          ? `${selection.machine} / ${selection.variant} — change product`
-          : "Select a product";
+          ? `${selection.machine} / ${selection.variant} — Produkt ändern`
+          : "Produkt auswählen";
 
         productSelector.open = !selection;
 
@@ -1700,7 +1704,7 @@
         productError = error.message;
 
         productStatus.textContent =
-          "Could not initialize conversation: " + error.message;
+          "Das Gespräch konnte nicht gestartet werden. Bitte verbinden Sie sich erneut.";
 
         retryButton.hidden = false;
         updateAvailability();
@@ -1743,7 +1747,7 @@
         void waitForSavedQuestion();
 
         textInput.value = "";
-        status.textContent = "Processing...";
+        status.textContent = "Anfrage wird verarbeitet...";
 
       } catch (error) {
         console.error(error);
@@ -1752,7 +1756,7 @@
           room === sendingRoom &&
           sendingRevision === selectionRevision
         ) {
-          status.textContent = "Error: " + error.message;
+          status.textContent = "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.";
         }
 
       } finally {
@@ -1810,7 +1814,7 @@
           el.muted = enabled ;
         });
 
-        status.textContent = "Could not change voice setting";
+        status.textContent = "Die Sprachausgabe konnte nicht umgestellt werden.";
 
       } finally {
         if (stillCurrent()) {
@@ -1833,7 +1837,7 @@
 
         // Request mic access only when first needed.
         if (!micReady) {
-          status.textContent = "Allow microphone access...";
+          status.textContent = "Bitte erlauben Sie den Mikrofonzugriff...";
 
           await room.localParticipant
             .setMicrophoneEnabled(true);
@@ -1850,7 +1854,7 @@
           .setMicrophoneEnabled(true);
 
         recording = true;
-        status.textContent = "Listening...";
+        status.textContent = "Aufnahme läuft...";
       });
     }
 
@@ -1870,8 +1874,8 @@
         );
 
         status.textContent = canceled
-          ? "Recording canceled"
-          : "Processing...";
+          ? "Aufnahme abgebrochen"
+          : "Anfrage wird verarbeitet...";
       });
     }
 
